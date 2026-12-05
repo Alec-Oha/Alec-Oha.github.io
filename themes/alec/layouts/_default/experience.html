@@ -1,5 +1,5 @@
 {{ partial "classic-head.html" . }}
-{{ range site.Data.resume.work }}
+{{ range hugo.Data.resume.work }}
 <h3>{{ .role }} &mdash; {{ .org }}</h3>
 <p class="when">{{ .dates }}</p>
 <ul>{{ range .bullets }}<li>{{ . }}</li>{{ end }}</ul>

@@ -1,5 +1,5 @@
 {{ partial "classic-head.html" . }}
-{{ $r := site.Data.resume }}
+{{ $r := hugo.Data.resume }}
 <h1>ALEC SEVAN OHANESIAN</h1>
 {{ range $r.titles }}<p class="addr">{{ . }}</p>
 {{ end }}
