@@ -1,0 +1,7 @@
+{{ partial "classic-head.html" . }}
+<table class="list">
+{{ range (where site.RegularPages ".Params.type" "essay").ByDate.Reverse }}
+<tr><td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td><td class="r">{{ .Date.Format "January 2, 2006" }}</td></tr>
+{{ end }}
+</table>
+{{ partial "classic-foot.html" . }}

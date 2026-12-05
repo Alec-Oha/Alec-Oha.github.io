@@ -1,0 +1,68 @@
+# Shared by both site modes (Classic and Swag). Edit here, both update.
+
+bio: >-
+  Alec enjoys science fiction, camping, and long walks on the beach. Currently I'm a production
+  manager at Karman Space & Defense, and pursuing an MBA at UCLA. I earned my BS in manufacturing
+  engineering from Cal Poly SLO, which was as awesome as it sounds (go Mustangs). Co-founder of
+  Avalon Aero, an aerospace company developing UAS. We were recently nominated for "Most innovative
+  Airframe Design" at the DARPA Lift Challenge! Big brother to Vaughn Ohanesian. Dancer, mover,
+  shaker. Check out my writing and the Avalon Aero site for more of what I'm up to.
+
+# Classic-mode subtitle lines under the name
+titles:
+  - "Production Manager, Karman Space & Defense"
+  - "MBA Candidate, UCLA Anderson"
+
+work:
+  - role: "Production Manager"
+    dates: "2026 – Current"
+    org: "Karman Space & Defense"
+    bullets:
+      - "Led aerospace manufacturing operations across a 40,000 sq ft facility, directing 75 employees across three shifts."
+      - "Optimized production flow through bottleneck identification, labor balancing, and structured shift communication."
+      - "Improved factory throughput through data-driven leadership, deploying ERP and Power BI dashboards for real-time WIP and delivery visibility."
+  - role: "Manufacturing Engineer / Production Leader"
+    dates: "2024 – 2026"
+    org: "Rolls-Royce"
+    bullets:
+      - "Led two production departments yielding $22M in annual output across critical engine programs."
+      - "Managed 14 direct reports; drove daily problem solving across machining and inspection, achieving 4% productivity increase."
+      - "Developed automated labor/sales tracking dashboard providing real-time visibility across three shifts and 40+ team members."
+  - role: "Founder"
+    dates: "2025 – Present"
+    org: "Avalon Aero"
+    bullets:
+      - "Co-founded Avalon Aero LLC and led development of a swashplateless coaxial UAS for the DARPA LIFT Challenge."
+      - "Designed novel cyclic pitch control system eliminating traditional swashplate mechanisms, reducing system weight by 8–12 lbs."
+
+education:
+  - role: "Master of Business Administration"
+    dates: "In Progress"
+    org: "UCLA Anderson"
+  - role: "Bachelor of Science in Manufacturing Engineering"
+    dates: "2020 – 2024"
+    org: "Cal Poly SLO"
+
+involvement:
+  - role: "YNG – YPO Next Generation"
+    dates: "2026"
+  - role: "Eagle Scout"
+    dates: "2019"
+    org: "Boy Scouts of America"
+
+# page: path of the project's own page (optional). The first project is shown as featured in Swag mode.
+projects:
+  - title: "Avalon Aero: Excalibur"
+    page: "/projects/avalon-aero/"
+    badge: "DARPA LIFT Challenge"
+    private_site: "/avalon/"
+    text: "Co-founded aerospace startup developing a swashplateless coaxial UAS targeting a 4:1 payload-to-weight ratio. Competing in the DARPA LIFT Challenge with a novel cyclic pitch control system that eliminates traditional swashplate mechanisms, reducing system weight by 8–12 lbs."
+  - title: "SRM Visualization"
+    page: "/projects/srm-section/"
+    text: "Animated section view of a solid rocket motor from ignition to burnout, with particle flow driven by burn-rate, chamber-pressure and isentropic nozzle relations."
+  - title: "CNC Laser Measuring System"
+    text: "Led deployment of BLUM laser measurement on Makino A99s at Rolls-Royce, automating tool offset correction and broken tool detection."
+  - title: "Automated Eye Tracking System"
+    text: "PLC-controlled real-time eye tracking. Programmed, fabricated, and assembled all hardware independently."
+  - title: "Heart Valve Assembly Fixture"
+    text: "Capstone with Edwards Lifesciences. Ergonomic fixture implemented across multiple facilities to reduce cycle time."

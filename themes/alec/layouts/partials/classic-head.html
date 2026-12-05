@@ -1,0 +1,17 @@
+{{- /* Classic mode: plain Berkshire-style pages. Swag mode lives at /swag/. */ -}}
+{{- $swag := "/swag/" -}}
+{{- with .OutputFormats.Get "swag" }}{{ $swag = .RelPermalink }}{{ end -}}
+{{- with .Params.swag }}{{ $swag = . }}{{ end -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ if .IsHome }}Alec Sevan Ohanesian{{ else }}{{ .Title }} | Alec Sevan Ohanesian{{ end }}</title>
+{{ partial "head-meta.html" . }}
+<link rel="stylesheet" href="/css/classic.css">
+</head>
+<body>
+<a class="mode-btn" href="{{ $swag }}" title="Switch to the swag version of this page">Swag Mode</a>
+<div class="page">
+{{ if not .IsHome }}<h1 class="sub">{{ .Title }}</h1>{{ end }}

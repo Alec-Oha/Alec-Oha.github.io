@@ -1,0 +1,51 @@
+/* Classic mode: plain, analog, Berkshire-style. */
+body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 16px; margin: 0; padding: 22px 14px 36px; }
+.page { max-width: 640px; margin: 0 auto; }
+a { color: #0000ee; text-decoration: underline; }
+a:visited { color: #551a8b; }
+
+h1 { font-size: 30px; font-weight: bold; text-align: center; margin: 6px 0 4px; letter-spacing: .5px; }
+h1.sub { font-size: 24px; margin: 6px 0 10px; }
+h2 { font-size: 18px; margin: 22px 0 6px; }
+h3 { font-size: 16px; margin: 18px 0 4px; }
+p, li { line-height: 1.35; }
+p { margin: 0 0 12px; }
+hr { border: 0; border-top: 1px solid #808080; margin: 22px 0; }
+hr.short { margin: 14px 0; }
+.center { text-align: center; }
+.when { font-style: italic; }
+.meta { text-align: center; margin: 0 0 4px; }
+
+.addr { text-align: center; line-height: 1.25; margin: 0; }
+.official { text-align: center; font-size: 22px; margin: 12px 0 16px; }
+.bio { line-height: 1.35; margin: 0 0 18px; text-indent: 2em; }
+
+table.links { margin: 0 auto; border-collapse: collapse; }
+table.links td { vertical-align: top; padding: 2px 18px; }
+table.links ul { list-style: none; margin: 0; padding: 0; }
+table.links li { margin: 0 0 10px; padding-left: 16px; position: relative; }
+table.links li::before { content: ""; position: absolute; left: 0; top: 6px; width: 7px; height: 7px; background: #000080; }
+
+table.list { border-collapse: collapse; margin: 6px auto 0; }
+table.list th { text-align: left; padding: 2px 10px; border-bottom: 1px solid #808080; }
+table.list td { padding: 2px 10px; vertical-align: top; }
+table.list td.r { text-align: right; white-space: nowrap; }
+
+.foot { text-align: center; font-size: 14px; line-height: 1.45; }
+
+/* The one button: an old gray push button */
+.mode-btn {
+  position: absolute; top: 10px; right: 12px;
+  font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #000 !important; text-decoration: none;
+  background: #c0c0c0; padding: 3px 9px;
+  border: 2px solid; border-color: #fff #404040 #404040 #fff;
+}
+.mode-btn:active { border-color: #404040 #fff #fff #404040; }
+
+iframe { max-width: 100%; }
+
+@media (max-width: 480px) {
+  body { padding-top: 44px; }
+  table.links, table.links tbody, table.links tr, table.links td { display: block; }
+  table.links td { padding: 0 8px; }
+}

@@ -18,3 +18,16 @@ theme = "alec"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+# Two modes from the same content: Classic (plain, the default at /) and Swag (at /swag/).
+[outputFormats.swag]
+  mediaType = "text/html"
+  baseName = "index"
+  path = "swag"
+  isHTML = true
+  permalinkable = true
+
+[outputs]
+  home = ["html", "swag", "rss"]
+  section = ["html", "swag"]
+  page = ["html", "swag"]

@@ -1,20 +1,19 @@
-{{ define "main" }}
-<article class="content">
-    <header class="review-header">
-        {{ if eq .Params.type "book-review" }}
-        <h1 class="book-title">{{ .Title }}</h1>
-        <div class="book-author">by {{ .Params.book_author }}</div>
-        <div class="book-meta">
-            {{ with .Params.book_published }}<div class="book-meta-item"><strong>Published:</strong> {{ . }}</div>{{ end }}
-            {{ with .Params.genre }}<div class="book-meta-item"><strong>Genre:</strong> {{ . }}</div>{{ end }}
-        </div>
-        {{ with .Params.rating }}<div class="rating-number">{{ . }}/10</div>{{ end }}
-        {{ else }}
-        <h1 class="post-title">{{ .Title }}</h1>
-        <div class="post-meta">{{ .Date.Format "January 2, 2006" }}</div>
-        {{ end }}
-    </header>
-    <div class="review-content">{{ .Content }}</div>
-    <a href="/" class="back-link">← Back</a>
-</article>
+{{ partial "classic-head.html" . }}
+{{ if eq .Params.type "book-review" }}
+<p class="meta">by {{ .Params.book_author }}</p>
+{{ $m := slice }}
+{{ with .Params.book_published }}{{ $m = $m | append (printf "Published %v" .) }}{{ end }}
+{{ with .Params.genre }}{{ $m = $m | append (printf "Genre: %v" .) }}{{ end }}
+{{ with $m }}<p class="meta">{{ delimit . " · " }}</p>{{ end }}
+{{ with .Params.rating }}<p class="meta"><b>Rating: {{ . }}/10</b></p>{{ end }}
+{{ else }}
+<p class="meta"><i>{{ .Date.Format "January 2, 2006" }}</i></p>
 {{ end }}
+<hr class="short">
+{{ .Content }}
+{{ if eq .Params.type "book-review" }}
+<p class="center"><a href="/reviews/">Back to Book Reviews</a></p>
+{{ else if eq .Params.type "essay" }}
+<p class="center"><a href="/essays/">Back to Essays</a></p>
+{{ end }}
+{{ partial "classic-foot.html" . }}

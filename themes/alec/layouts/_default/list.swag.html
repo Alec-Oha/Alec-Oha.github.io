@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="content">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{ range .Pages }}
+    <div class="writing-row">
+        <div class="w-main"><h4><a href="{{ with .OutputFormats.Get "swag" }}{{ .RelPermalink }}{{ end }}">{{ .Title }}</a></h4></div>
+    </div>
+    {{ end }}
+</div>
+{{ end }}

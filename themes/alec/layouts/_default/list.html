@@ -1,10 +1,7 @@
-{{ define "main" }}
-<div class="content">
-    <h1 class="post-title">{{ .Title }}</h1>
-    {{ range .Pages }}
-    <div class="writing-row">
-        <div class="w-main"><h4><a href="{{ .Permalink }}">{{ .Title }}</a></h4></div>
-    </div>
-    {{ end }}
-</div>
+{{ partial "classic-head.html" . }}
+<table class="list">
+{{ range .Pages.ByDate.Reverse }}
+<tr><td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td><td class="r">{{ .Date.Format "January 2006" }}</td></tr>
 {{ end }}
+</table>
+{{ partial "classic-foot.html" . }}

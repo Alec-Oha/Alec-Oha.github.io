@@ -4,7 +4,7 @@ Run from the repo root:  python fetch_covers.py
   --force       re-download covers that already exist
   --only ID ... only fetch these book ids
 
-Reads book entries from themes/alec/static/js/books.js. Tries Open Library first,
+Reads book entries from themes/alec/static/js/books-data.js. Tries Open Library first,
 then Google Books. Resizes to 400px wide if Pillow is installed (pip install pillow).
 To override a bad cover, drop your own JPG at static/images/books/<id>.jpg.
 """
@@ -12,7 +12,7 @@ import json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BOOKS_JS = ROOT / "themes/alec/static/js/books.js"
+BOOKS_JS = ROOT / "themes/alec/static/js/books-data.js"
 OUT = ROOT / "static/images/books"
 UA = {"User-Agent": "alecohanesian.com cover fetcher (AlecOhanesian@gmail.com)"}
 

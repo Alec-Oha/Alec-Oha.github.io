@@ -1,0 +1,6 @@
+{{ partial "classic-head.html" . }}
+{{ range site.Data.resume.projects }}
+<h3>{{ with .page }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .page }}</a>{{ end }}</h3>
+<p>{{ .text }}{{ with .private_site }} (<a href="{{ . }}">Private site</a>){{ end }}</p>
+{{ end }}
+{{ partial "classic-foot.html" . }}

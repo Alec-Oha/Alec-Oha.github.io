@@ -1,12 +1,13 @@
 <header class="topnav" id="topnav">
     <nav class="topnav-links">
-        <a href="/#experience">Experience</a>
-        <a href="/#projects">Projects</a>
-        <a href="/#writing">Writing</a>
-        <a href="/books/">Books</a>
+        <a href="/swag/#experience">Experience</a>
+        <a href="/swag/#projects">Projects</a>
+        <a href="/swag/#writing">Writing</a>
+        <a href="/swag/books/">Books</a>
         <a href="/resume.pdf" target="_blank" class="resume-link">Resume ↗</a>
     </nav>
     <div class="nav-tools">
+    <a class="mode-toggle" href="{{ with .OutputFormats.Get "html" }}{{ .RelPermalink }}{{ else }}/{{ end }}" title="Switch to the classic version of this page">Classic Mode</a>
     <button class="theme-toggle music-toggle" id="musicToggle" type="button" title="Play music" aria-label="Elevator music" aria-pressed="false">
         <svg class="icon-music-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>
         <svg class="icon-music-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
@@ -34,10 +35,10 @@
 </header>
 
 <nav class="drawer" id="drawer">
-    <a href="/#experience" class="drawer-link">Experience</a>
-    <a href="/#projects" class="drawer-link">Projects</a>
-    <a href="/#writing" class="drawer-link">Writing</a>
-    <a href="/books/" class="drawer-link">Books</a>
+    <a href="/swag/#experience" class="drawer-link">Experience</a>
+    <a href="/swag/#projects" class="drawer-link">Projects</a>
+    <a href="/swag/#writing" class="drawer-link">Writing</a>
+    <a href="/swag/books/" class="drawer-link">Books</a>
     <a href="/resume.pdf" target="_blank" class="drawer-link">Resume ↗</a>
 </nav>
 <div class="drawer-overlay" id="drawerOverlay"></div>

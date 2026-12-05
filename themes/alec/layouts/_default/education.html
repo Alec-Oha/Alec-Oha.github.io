@@ -1,0 +1,12 @@
+{{ partial "classic-head.html" . }}
+<h2>Education</h2>
+{{ range site.Data.resume.education }}
+<h3>{{ .role }}{{ with .org }} &mdash; {{ . }}{{ end }}</h3>
+<p class="when">{{ .dates }}</p>
+{{ end }}
+<h2>Involvement</h2>
+{{ range site.Data.resume.involvement }}
+<h3>{{ .role }}{{ with .org }} &mdash; {{ . }}{{ end }}</h3>
+<p class="when">{{ .dates }}</p>
+{{ end }}
+{{ partial "classic-foot.html" . }}

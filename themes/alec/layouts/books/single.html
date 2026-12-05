@@ -1,30 +1,24 @@
-{{ define "main" }}
-<div class="books-page">
-    <div class="books-header">
-        <h1 class="page-title">Books</h1>
-        <div class="page-sub">Every book read since 2023, click any entry for details</div>
-    </div>
-    <div class="books-legend">
-        <div class="legend-item"><div class="legend-pip fiction"></div>Fiction</div>
-        <div class="legend-item"><div class="legend-pip nonfiction"></div>Non-Fiction</div>
-        <div class="legend-item"><div class="legend-pip reviewed"></div>Reviewed</div>
-    </div>
-    <div class="timeline-outer" id="timelineOuter">
-        <div class="timeline-canvas" id="tlCanvas">
-            <div class="tl-line" id="tlLine"></div>
-        </div>
-    </div>
-    <div class="tl-mobile" id="tlMobile"></div>
-</div>
-
-<div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-        <button class="modal-close" id="modalClose">✕</button>
-        <div class="modal-inner" id="modalInner"></div>
-    </div>
-</div>
-{{ end }}
-
-{{ define "scripts" }}
-<script src="/js/books.js"></script>
-{{ end }}
+{{ partial "classic-head.html" . }}
+<p class="center">Every book read since 2023.</p>
+<div id="booklist"><noscript><p class="center">This list needs JavaScript turned on.</p></noscript></div>
+<script src="/js/books-data.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var years = [];
+  books.forEach(function (b) { if (years.indexOf(b.year) < 0) years.push(b.year); });
+  var out = '';
+  years.sort().forEach(function (y) {
+    out += '<h2>' + y + '</h2><table class="list" style="margin:0"><tr><th>Title</th><th>Author</th><th>Type</th></tr>';
+    books.filter(function (b) { return b.year === y; }).forEach(function (b) {
+      var t = esc(b.title);
+      if (b.reviewLink) t = '<a href="' + esc(b.reviewLink) + '">' + t + '</a> (' + esc(b.rating) + ')';
+      if (b.series) t += '<br><small>' + b.series.map(esc).join(', ') + '</small>';
+      out += '<tr><td>' + t + '</td><td>' + esc(b.author) + '</td><td>' + (b.type === 'nonfiction' ? 'Non-Fiction' : 'Fiction') + '</td></tr>';
+    });
+    out += '</table>';
+  });
+  document.getElementById('booklist').innerHTML = out;
+})();
+</script>
+{{ partial "classic-foot.html" . }}
